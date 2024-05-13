@@ -242,7 +242,9 @@ This command is issued by the SMIFT Routing Server and sent to a handling node f
 | - | - | - |
 | `Transaction-ID` | `STID` | The ID associated by the SMIFT Routing Server with this transaction |
 | `Amount` | `INT` | The amount to be transferred |
+| `Currency` | `SCC` | The currency used for the transfer |
 | `Destination-Server` | `SSID` | The payee's server |
+| `Sender-Server` | `SSID` | The payer's server |
 | `Destination-Account` | `TEXT` | The payee's account identifier |
 
 ### Cancel transfer
@@ -257,5 +259,6 @@ This command is issued by the SMIFT Routing Server and sent to the final handlin
 | - | - | - |
 | `Transaction-ID` | `STID` | The ID associated by the SMIFT Routing Server with this transaction |
 | `Amount` | `INT` | The amount to be transferred |
+| `Currency` | `SCC` | The currency used for the transfer |
 | `Destination-Account` | `TEXT` | The payee's account identifier |
 | `Note` | `TEXT` | A note to help identify this transfer |
