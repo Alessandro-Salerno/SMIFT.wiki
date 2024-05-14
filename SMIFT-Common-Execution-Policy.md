@@ -1,0 +1,1 @@
+The SMIFT Common Execution Policy, also known as _SCEP_, is a set of rules devised by SMIFT to ensure fault tollerance, transaprency and fairness in interserver transactions.
