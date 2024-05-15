@@ -15,8 +15,8 @@ This revision of SCEP is relevant for SMIFTP version 0.1.
 ## Terminology
 | Term | Meaning |
 | - | - | 
-| SMIFT Routing Server | abc |
-| Server | abc |
+| Server | Minecraft/Game Server |
+| SMIFT Routing Server | The server software acting as SMIFT middleman |
 | Execution Party | The institution responsible for settling a transfer |
 
 ## Transfer creation and settlement
