@@ -4,7 +4,7 @@ SCEP is heavily version dependent. Different SMIFTP versions may implement diffe
 
 **NOTE:** Full SCEP compliance is **stricly required** in SMIFT Client/Server development.
 
-# Version history
+# Version History
 - [SCEP 1.0](#version-1.0)
 
 # Version 1.0
