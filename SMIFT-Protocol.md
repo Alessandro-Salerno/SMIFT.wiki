@@ -21,7 +21,7 @@ Messages in this version of the SMIFT Protocol are sent via TCP through an unsec
 ## Encoding
 Messages in this version of the SMIFT Protocol use [UTF-8](https://en.wikipedia.org/wiki/UTF-8) encoding and are zero-terminated. Lines are terminated by the CRLF sequence.
 
-## Terminology
+## Glossary
 Certain terms used in this page may be ambiguous. When reading, keep in mind this table:
 | Term | Meaning |
 | - | - |
