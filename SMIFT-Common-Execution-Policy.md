@@ -30,5 +30,5 @@ A transfer is always initiated by a client (called `Origin`) by issuing a `TRANS
 The Execution Party is chosen based on the currency used for a given transfer. Thus, the currency's official issuer is used as Execution Party and the transfer is likelly to be routed to their node.
 
 ### Final destination policy
-The destination node is in charge of crediting the transfer to the rightful recipiant. The final recipiant may, if so outlined by their server's SMIFT Internal Execution Policy, be credited in a different currency and might experience increases or reductions in the amount credited.
+The destination node is in charge of crediting the transfer to the rightful recipiant. The final recipiant may, if so outlined by their server's [SMIFT Internal Execution Policy](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Internal-Execution-Policy), be credited in a different currency and might experience increases or reductions in the amount credited.
 
