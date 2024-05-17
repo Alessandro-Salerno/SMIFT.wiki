@@ -24,7 +24,7 @@ SMIFT Certificates hold the following information
 | - | - | - |
 | `Certificate-Version`| `VERSION` | The SMIFT Certificate version osed for this certificate |
 | `Server-Name` | `TEXT` | Name of the server to which the node belongs |
-| `Issuance Date` | `DATE` | Date of issuance of the certificate |
+| `Issuance-Date` | `DATE` | Date of issuance of the certificate |
 | `Expiration-Date` | `DATE` | Expiration date of the certificate |
 | `Issuer-Name` | `TEXT` | The issuing network's name |
 | `Iusser-Key`| `KEY` | The RSA public key associated with the issuing network |
