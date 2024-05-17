@@ -16,6 +16,7 @@ SMIFT Certificates use base 64 representation of a UTF-8 JSON object.
 | `TEXT` | Plain UTF-8 text |
 | `DATE` | Date using the format `YEAR-MONTH-DAY` and timezone `UTC+00:00` |
 | `KEY` | UTF-8 Representation of an RSA key |
+| `VERSION` | SMIFT Certificate version represented as UTF-8 text using the format `MAJOR.MINOR` |
 
 ## Contents
 SMIFT Certificates hold the following information
