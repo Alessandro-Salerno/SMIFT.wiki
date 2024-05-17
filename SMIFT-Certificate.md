@@ -22,7 +22,7 @@ SMIFT Certificates use base 64 representation of a UTF-8 JSON object.
 SMIFT Certificates hold the following information
 | Field | Type | Description |
 | - | - | - |
-| `Certificate-Version`| `VERSION` | The SMIFT Certificate version osed for this certificate |
+| `Certificate-Version`| `VERSION` | The SMIFT Certificate version used for this certificate |
 | `Server-Name` | `TEXT` | Name of the server to which the node belongs |
 | `Issuance-Date` | `DATE` | Date of issuance of the certificate |
 | `Expiration-Date` | `DATE` | Expiration date of the certificate |
