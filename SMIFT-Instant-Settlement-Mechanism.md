@@ -1,0 +1,1 @@
+The SMIFT Instant Settlement Mechanism, or _SISM_, is a set of rules and guidelines to allow safe and quick settlement of transactions between servers.
