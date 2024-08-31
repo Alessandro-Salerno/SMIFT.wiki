@@ -1,17 +1,17 @@
 The SMIFT Protocol, or _SMIFTP_ for short, is a set of rules used by clients and servers to communicate on a SMIFT Network. The SMIFT Protocol defines the type and structure of messages, alongside timings, accepted values and other technical details.
 
-# History
+## History
 Development on SMIFTP 0.2 started on August 30th, 2024. This version builds on SMIFTP 0.1 and introduces special features to facilitate the operation of wholsale foreign exchange markets over SMIFT.
 
 **NOTE:** This version has not been finalised yet.
 
-# Technology
+## Technology
 Messages in this version of the SMIFT Protocol are sent via TCP through an unsecured channel.
 
-# Encoding
+## Encoding
 Messages in this version of the SMIFT Protocol use [UTF-8](https://en.wikipedia.org/wiki/UTF-8) encoding and are zero-terminated. Lines are terminated by the CRLF sequence.
 
-# Glossary
+## Glossary
 Certain terms used in this page may be ambiguous. When reading, keep in mind this table:
 | Term | Meaning |
 | - | - |
@@ -21,10 +21,10 @@ Certain terms used in this page may be ambiguous. When reading, keep in mind thi
 | Node | Programme used by Minecraft/Game server owners to interact with SMIFT |
 | Client | Node that is requesting a service, such as a transfer |
 
-# Message sequence
+## Message sequence
 SMIFTP is a fully asynchronous protocol. Exchanges generally start with a request from a client and end with a response from another client. The SMIFT Routing Server acts as a middleman between nodes, forwarding messages from one to another. Due to the asynchronous nature of SMIFTP, the Routing Server and clients use the initial request hash, unique transaction ID, and state machines to keep track of requests.
 
-# Message format
+## Message format
 Messages in SMIFTP 0.2 are comprised of three sections separed by empty lines:
 - The `Header` section is a single line stating a version phrase, the message type and additional attributes
 - The `Body` section contains important message attributes in a STOMP-like syntax
@@ -53,7 +53,7 @@ Timestamp: 2024-05-12 00:00:00
 { "message": "Hello, world!" }
 ```
 
-# Data types
+## Data types
 Body attributes can have one of several data types:
 | Type | Description |
 | - | - |
@@ -66,13 +66,13 @@ Body attributes can have one of several data types:
 | `SHA256` | UTF-8 representation of SHA256 hash |
 | `TIMESTAMP` | Date and time using the syntax `YEAR-MONTH-DAY HOURS:MINUTES:SECONDS` |
 
-# Message types
+## Message types
 Messages can be one of three types
 - `REQUEST`
 - `RESPONSE`
 - `FORWARD`
 
-## Request messages
+### Request messages
 Requests are initiated by a client looking to communicate with another client and use the following header:
 ```
 SMIFT/0.2 REQUEST <COMMAND>
@@ -82,7 +82,7 @@ Request messages **ALWAYS** have a `Timestamp` field in the body. This timestamp
 
 The full list of commands can be found in the [dedicated section][#Rquest-commands].
 
-## Response messages
+### Response messages
 Response messages are either sent from the Routing Server to a requesting client, or from a handling client to the Routing Server. These messages use the following header:
 ```
 SMIFT/0.2 RESPONSE <CODE> <PHRASE>
@@ -92,7 +92,7 @@ Response messages **ALWAYS** have a `Timestamp` field in the body. This timestam
 
 Response codes and phrases can be found in the [dedicated section][#Response-messages].
 
-## Forward messages
+### Forward messages
 Forward messages are used by the SMIFT Routing Server to forward an incoming request to a handler node. Forward messages differ from request messages in commands and body contents, but use a similar header:
 ```
 SMIFT/0.2 FORWARD <COMMAND>
@@ -103,7 +103,7 @@ Forward messages **ALWAYS** have a `Timestamp` field in the body. This timestamp
 The full list of commands can be found in the [dedicated section](#Forward-commands).
 
 
-# Request commands
+## Request commands
 Request messages can be used to issue the following commands:
 | Name | Code | Description |
 | -    | -    | -           |
@@ -114,7 +114,7 @@ Request messages can be used to issue the following commands:
 | Publish | `PUBLISH` | Publishes a short message to the SMIFT bulletin board |
 
 
-## Authenticate
+### Authenticate
 This is the first message a client sends to the SMIFT Routing Server after establishing a connection.
 | Attribute | Type | Description |
 | - | - | - |
@@ -123,7 +123,7 @@ This is the first message a client sends to the SMIFT Routing Server after estab
 
 The SMIFT Routing Server can reply with one of the following responses: `200`, `300`, `301`, `302`.
 
-## Transfer
+### Transfer
 This command can only be issued by authenticated clients.
 | Attribute | Type | Description |
 | - | - | - |
@@ -137,7 +137,7 @@ The server can reply with one **or more** of the following responses: `110`, `11
 
 **NOTE:** `112`, and `210` responses may be deferred due to settlement and clearing delays.
 
-## Cancel transfer
+### Cancel transfer
 This command can only be issued by authenticated clients.
 | Attribute | Type | Description |
 | - | - | - |
@@ -147,7 +147,7 @@ The server can reply with one of the following responses: `113`, `211`, `301`, `
 
 **NOTE:** `211` responses may be deferred due to settlement and clearing delays.
 
-## Message
+### Message
 This command can only be issued by authenticated clients.
 | Attribute | Type | Description |
 | - | - | - |
@@ -156,7 +156,7 @@ This command can only be issued by authenticated clients.
 
 The server can reply with one **or more** of the following responses: `120`, `220`, `301`, `302`, `303`.
 
-## Publish
+### Publish
 This command can only be issued by authenticated clients.
 | Attribute | Type | Description |
 | - | - | - |
@@ -164,7 +164,7 @@ This command can only be issued by authenticated clients.
 
 The server can reply with one of the following responses: `221`, `301`, `302`, `303`.
 
-# Response messages
+## Response messages
 Response messages can be classified as:
 - Progress
 - Complete
@@ -177,28 +177,28 @@ The second digit in the response code identifies the response's subtype. Respons
 | X1X | Transfer |
 | X2X | Communication and messaging |
 
-## Progress
+### Progress
 `Progress` responses use codes `100-199` and are used to communicate updates about a transaction.
 
-### 110 Transfer routed
+#### 110 Transfer routed
 | Attribute | Type | Description |
 | - | - | - |
 | `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
 | `Transaction-ID` | `STID` | The unique identifier used for this transfer |
 
-### 111 Transfer authorised
+#### 111 Transfer authorised
 This response is generated after a transfer request has been accepted (but not settled) by the handler node.
 | Attribute | Type | Description |
 | - | - | - |
 | `Transaction-ID` | `STID` | The unique identifier used for this transfer |
 
-### 112 Transfer settled
+#### 112 Transfer settled
 This response is generated after a transfer request has been settled by the handling node.
 | Attribute | Type | Description |
 | - | - | - |
 | `Transaction-ID` | `STID` | The unique identifier used for this transfer |
 
-### 113 Transfer cancelled by SMIFT Routing Server
+#### 113 Transfer cancelled by SMIFT Routing Server
 This response is sent after the SMIFT Routing Server has authorised the cancellation of a transfer, but **BEFORE** the authorisation by the handling node
 | Attribute | Type | Description |
 | - | - | - |
@@ -206,64 +206,64 @@ This response is sent after the SMIFT Routing Server has authorised the cancella
 | `Target-Transaction-ID` | `SHA256` | The unique identifier of the cancelled transfer |
 | `Transaction-ID` | `STID` | The unique identifier used for the cancellation |
 
-### 120 Message routed
+#### 120 Message routed
 This respose is sent after the SMIFT Routing Server has forwarded the message to the destination node.
 | Attribute | Type | Description |
 | - | - | - |
 | `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
 | `Transaction-ID` | `STID` | The unique identifier used for the delivery of the message |
 
-## Complete
+### Complete
 `Complete` responses use codes `200-299` and are used to indicate that a transaction has been completed. Once a `Complete` response is sent, the transaction, if present, is considered closed.
 
-### 200 Authenticated
+#### 200 Authenticated
 This message is sent by the SMIFT Routing Server as a positive response to an `AUTHENTICATE` request.
 
-### 210 Transfer credited
+#### 210 Transfer credited
 This response is sent after a transfer has been settled by the handling node and credited to the final user.
 | Attribute | Type | Description |
 | - | - | - |
 | `Transaction-ID` | `STID` | The unique identifier used for this transfer |
 
-### 211 Transfer cancelled
+#### 211 Transfer cancelled
 This response is sent after a transfer has been cancelled by the handling node.
 | Attribute | Type | Description |
 | - | - | - |
 | `Target-Transaction-ID` | `SHA256` | The unique identifier of the cancelled transfer |
 | `Transaction-ID` | `STID` | The unique identifier used for the cancellation |
 
-### 220 Message delivered
+#### 220 Message delivered
 This respose is sent after a message has been delivered to its destination node.
 | Attribute | Type | Description |
 | - | - | - |
 | `Transaction-ID` | `STID` | The unique identifier used for the delivery of the message |
 
-### 221 Information published
+#### 221 Information published
 This respose is sent by the SMIFT Routing Server after correctly processing a `PUBLISH` request.
 | Attribute | Type | Description |
 | - | - | - |
 | `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
 
-## Error
+### Error
 `Error` responses use codes `300-399` and are used to communicate a failure. Once an `Error` response is sent, the transaction, if present, is aborted.
 
-### 300 Unsupported SMIFTP version
+#### 300 Unsupported SMIFTP version
 This response is sent by the SMIFT Routing Server if a client is using an unsupported version.
 | Attribute | Type | Description |
 | - | - | - |
 | `Oldest-Supported` | `TEXT` | The oldest supported SMIFTP version by the SMIFT Routing Server  |
 | `Latest-Supported` | `TEXT` | The newest supported SMIFTP version by the SMIFT Routing Server |
 
-### 301 Access denied
+#### 301 Access denied
 This response is sent if an unauthenticated client is trying to execute a request, or if a node refuses a request bases solelly on the client's identity (for example, in the case of econoimc sanctions).
 
-### 302 Malformed request
+#### 302 Malformed request
 This response is sent if the initial request contained syntax errors.
 
-### 303 Invalid attributes
+#### 303 Invalid attributes
 This response is sent if one or more attributes of the initial request are invalid (e.g. uknown destination server, currency, account number, etc).
 
-# Forward commands
+## Forward commands
 Forward messages can be used to issue the following commands:
 | Name | Code | Description |
 | -    | -    | -           |
@@ -272,7 +272,7 @@ Forward messages can be used to issue the following commands:
 | Credit | `CREDIT` | Issues an order to credit funds to a user account |
 | Message | `MESSAGE` | Delivers a message sent by another node |
 
-## Transfer
+### Transfer
 This command is issued by the SMIFT Routing Server and sent to a handling node for settlement.
 | Attribute | Type | Description |
 | - | - | - |
@@ -283,13 +283,13 @@ This command is issued by the SMIFT Routing Server and sent to a handling node f
 | `Sender-Server` | `SSID` | The payer's server |
 | `Destination-Account` | `TEXT` | The payee's account identifier |
 
-## Cancel transfer
+### Cancel transfer
 This command is issued by the SMIFT Routing Server and sent to a handling node to complete the cancellation.
 | Attribute | Type | Description |
 | - | - | - |
 | `Transaction-ID` | `STID` | The transfer to be cancelled |
 
-## Credit
+### Credit
 This command is issued by the SMIFT Routing Server and sent to the final handling node to credit the final user's account.
 | Attribute | Type | Description |
 | - | - | - |
@@ -299,7 +299,7 @@ This command is issued by the SMIFT Routing Server and sent to the final handlin
 | `Destination-Account` | `TEXT` | The payee's account identifier |
 | `Note` | `TEXT` | A note to help identify this transfer |
 
-## Message
+### Message
 This command is issued by the SMIFT Routing Server and sent to the final destination node to complete the delivery of the message.
 | Attribute | Type | Description |
 | - | - | - |
