@@ -6,8 +6,8 @@
 <summary>SMIFT Protocol</summary>
 
 - [Introduction]()
-- [SMIFT Protocol 0.1](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocl-0.1)
-- [SMIFT Protocol 0.2](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocl-0.2)
+- [SMIFT Protocol 0.1](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.1)
+- [SMIFT Protocol 0.2](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2)
 
 </details>
 
