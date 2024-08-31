@@ -16,7 +16,7 @@ Certain terms used in this page may be ambiguous. When reading, keep in mind thi
 | Server | Minecraft/Game Server|
 | SMIFT Routing Server | The server software acting as SMIFT middleman |
 | Transaction | Any SMIFT operation that needs to be forwarded to a third node, such as a transfer or message |
-| Node | Program used by Minecraft/Game server owners to interact with SMIFT |
+| Node | Programme used by Minecraft/Game server owners to interact with SMIFT |
 | Client | Node that is requesting a service, such as a transfer |
 
 ## Message sequence
