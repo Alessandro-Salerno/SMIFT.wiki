@@ -40,7 +40,7 @@ SMIFT/0.2 <MESSAGE TYPE> <ARGUMENTS>
 [<PAYLOAD>]
 ```
 
-The contents exchanged in the `Body` and `Payload` sections are detailed in the "Attributes" and "Paylaod" sections for each [request](#request-commands), [response](#response-messages), and [forward](#forward-commands). Messages that do not support one or both of these sections lack the dedicated paragraphs in their documentation.
+The contents exchanged in the `Body` and `Payload` sections are detailed in the "Attributes" and "Paylaod" sections for each [request](#request-commands), [response](#response-messages), and [forward](#forward-commands). Messages that do not support one or both of these sections lack the dedicated paragraphs in their documentation. **NOTE:** Some generic attributes are defined in the [message types section](#message-types).
 
 Following is an example of a valid message in SMIFTP 0.2
 ```
@@ -58,6 +58,7 @@ Body attributes can have one of several data types:
 | Type | Description |
 | - | - |
 | `INT`| Positive integer |
+| `DECIMAL` | Decimal value |
 | `TEXT` | Text string that contains a maximum of 200 characters. All non-alphanumeric characters are escaped using `\` |
 | `SHORT` | Text string that contains a maximum of 24 characters. All non-alphanumeric characters are escaped using `\` |
 | `SSID` | SMIFT Server Identifier |
@@ -111,7 +112,8 @@ Request messages can be used to issue the following commands:
 | Transfer | `TRANSFER` | Issues an order to transfer funds |
 | Cancel transfer | `CANCEL TRANSFER` | Issues an order to cancel an unsettled transfer |
 | Message | `MESSAGE` | Sends a message to another node |
-| Publish | `PUBLISH` | Publishes a short message to the SMIFT bulletin board |
+| Bulletin publish | `BULLETIN PUBLISH` | Publishes a short message to the SMIFT bulletin board |
+| Bulletin read | `BULLETIN READ` | Reads from the SMIFT bulletin board |
 
 
 ### Authenticate
@@ -156,13 +158,20 @@ This command can only be issued by authenticated clients.
 
 The server can reply with one **or more** of the following responses: `120`, `220`, `301`, `302`, `303`.
 
-### Publish
+### Bulletin publish
 This command can only be issued by authenticated clients.
 | Attribute | Type | Description |
 | - | - | - |
 | `Content` | `SHORT` | The text to be published |
 
 The server can reply with one of the following responses: `221`, `301`, `302`, `303`.
+
+### Bulletin read
+| Attribute | Type | Description |
+| - | - | - |
+| `Page-Index` | `INT` | The index of the desired page in the SMIFT bulletin board. Used for larger networks |
+
+The server can reply with one of the following responses: `222`, `301`, `302`, `303`.
 
 ## Response messages
 Response messages can be classified as:
@@ -238,11 +247,27 @@ This respose is sent after a message has been delivered to its destination node.
 | - | - | - |
 | `Transaction-ID` | `STID` | The unique identifier used for the delivery of the message |
 
-#### 221 Information published
+#### 221 Notice published
 This respose is sent by the SMIFT Routing Server after correctly processing a `PUBLISH` request.
 | Attribute | Type | Description |
 | - | - | - |
 | `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
+
+#### 222 Bulletin board retrieved
+This respose is sent by the SMIFT Routing Server as a reply to a `BULLETIN READ` request and contains a maximum of 20 noticies.
+| Attribute | Type | Description |
+| - | - | - |
+| `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
+| `Page-Index` | `INT` | The number identifier of the retreived page |
+| `Retreived-Records` | `INT` | The number of retreived records |
+
+##### Payload
+The payload contains a JSON array of notice objects. Each notice object is structured as follows
+| Attribute | SMIFT Type | JSON Type | Description |
+| - | - | - | - |
+| `server` | `SSID` | `string` | The ID of the server issuing the notice | 
+| `message` | `SHORT` | `string` | The message contained in the notice |
+| `lastExchangeRate` | `DECIMAL` | `double` | The last recorded wholesale exchange rate against the Designated Central Currency of the network |
 
 ### Error
 `Error` responses use codes `300-399` and are used to communicate a failure. Once an `Error` response is sent, the transaction, if present, is aborted.
