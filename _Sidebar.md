@@ -29,7 +29,7 @@
 <details>
 <summary>SMIFT Common FX Framework</summary>
 
-- [SMIFT Common FX Framework 1.0](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Common-FX-Framework)
+- [SMIFT Common FX Framework 1.0](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Common-FX-Framework-1.0)
 
 </details>
 
