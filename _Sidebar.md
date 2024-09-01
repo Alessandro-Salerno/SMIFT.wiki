@@ -21,7 +21,7 @@
 <details>
 <summary>SMIFT Codes & Symbols Specification</summary>
 
-- [SMIFT Codes & Symbols Specification 1.0](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Codes-&-Symbols-Specification)
+- [SMIFT Codes & Symbols Specification 1.0](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Codes-&-Symbols-Specification-1.0)
 
 </details>
 
