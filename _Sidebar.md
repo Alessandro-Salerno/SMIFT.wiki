@@ -36,6 +36,6 @@
 <details>
 <summary>SMIFT Instant Settlement Mechanism</summary>
 
-- [SMIFT Instant Settlement Mechanism 1.0](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Instant-Settlement-Mechanism)
+- [SMIFT Instant Settlement Mechanism 1.0](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Instant-Settlement-Mechanism-1.0)
 
 </details>
