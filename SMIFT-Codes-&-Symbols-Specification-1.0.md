@@ -1,9 +1,9 @@
 ## History
 
-## SMIFT Server Identifier
+## SMIFT Server Identifier (SSID)
 
-## SMIFT Currency Code
+## SMIFT Currency Code (SCC)
 
-## SMIFT Currency Alias
+## SMIFT Currency Alias (SCA)
 
-## SMIFT Transaction ID
+## SMIFT Transaction ID (STID)
