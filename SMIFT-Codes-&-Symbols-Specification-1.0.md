@@ -6,4 +6,4 @@
 
 ## SMIFT Currency Alias
 
-## SMIFT Transaction Identifier
+## SMIFT Transaction ID
