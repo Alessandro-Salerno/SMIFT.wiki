@@ -1,5 +1,7 @@
 The SMIFT Instant Settlement Mechanism, or _SISM_, is a set of rules and guidelines to allow safe and quick settlement of transactions between servers.
 
+SISM is heavily version dependent. Different SMIFTP and SCEP versions may implement different SISM revisions.
+
 ## History
 Development on this revision of SISM stated on September 1st, 2024.
 
