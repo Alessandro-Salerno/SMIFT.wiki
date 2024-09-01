@@ -3,7 +3,7 @@ The SMIFT Instant Settlement Mechanism, or _SISM_, is a set of rules and guideli
 SISM is heavily version dependent. Different SCEP revisions may implement different SISM revisions.
 
 ## SCEP Reference
-placeholder
+This revision of SISM is relevant for SCEP revision 1.1.
 
 ## History
 Development on this revision of SISM stated on September 1st, 2024.
