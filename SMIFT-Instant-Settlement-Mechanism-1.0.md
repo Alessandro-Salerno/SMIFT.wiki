@@ -1,7 +1,7 @@
 The SMIFT Instant Settlement Mechanism, or _SISM_, is a set of rules and guidelines to allow safe and quick settlement of transactions between servers.
 
 ## History
-Development on this version of SISM stated on September 1st, 2024.
+Development on this revision of SISM stated on September 1st, 2024.
 
 ## Policy
 The SMIFT Instant Settlement Mechanism is intended for use exclusively by in-game administrations (e.g, Central Banks, Trade/Treasury Departments, etc.) and/or automated software operating on behalf of these subjects.
