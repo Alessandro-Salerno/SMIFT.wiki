@@ -86,7 +86,7 @@ The SCC for a given currency is obtained by appending a single letter to the SSI
 ### Currency Code Alias
 Currency Code Aliases are used to avoid confusion and minimise mistakes. Aliases are three-character-long alphanumeric codes similar to [ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217). 
 
-The first two characters identify the issuing Minecraft Server and are assigned by the network administrators based on the server's SSID, while the third character is the same as the nineth in the original SCC. A theoretical maximum of 1296 Minecraft Servers can receive an alias on a given network.
+The first two characters identify the issuing Minecraft Server and are assigned by the network administrators based on the server's SSID, while the third character is the same as the ninth in the original SCC. A theoretical maximum of 1296 Minecraft Servers can receive an alias on a given network.
 
 Aliases should be preferred over SCCs whenever possible as they're easier to distinguish and remember.
 
