@@ -112,9 +112,10 @@ Request messages can be used to issue the following commands:
 | Transfer | `TRANSFER` | Issues an order to transfer funds |
 | Cancel transfer | `CANCEL TRANSFER` | Issues an order to cancel an unsettled transfer |
 | Message | `MESSAGE` | Sends a message to another node |
-| Bulletin publish | `BULLETIN PUBLISH` | Publishes a short message to the SMIFT bulletin board |
-| Bulletin read | `BULLETIN READ` | Reads from the SMIFT bulletin board |
-
+| FX publish | `FX PUBLISH` | Publishes an offer to the FX Bulletin Board |
+| FX revoke | `FX REVOKE` | Revokes an offer published to the FX Bulletin Board |
+| FX trade | `FX TRADE` | Issues an OTC order to purchase or liquidate currency |
+| FX pull | `FX PULL` | Pulls one page of data from the FX Bulletin Board |
 
 ### Authenticate
 This is the first message a client sends to the SMIFT Routing Server after establishing a connection.
@@ -158,20 +159,29 @@ This command can only be issued by authenticated clients.
 
 The server can reply with one **or more** of the following responses: `120`, `220`, `301`, `302`, `303`.
 
-### Bulletin publish
+### FX publish
 This command can only be issued by authenticated clients.
 | Attribute | Type | Description |
 | - | - | - |
-| `Content` | `SHORT` | The text to be published |
+| `Currency` | `SCC`  | The currency for which the offer is being made |
+| `Side` | `TEXT` | The side of the offer. Can be either `BUY` or `SELL` |
+| `Exchange-Rate` | `DECIMAL` | The exchange rate beeing offered (expressed in the Designated Central Currency) |
+| `Max-Amount` | `INT` | The maximum amount for which the offer is valid (expressed in the destination currency) |
 
 The server can reply with one of the following responses: `221`, `301`, `302`, `303`.
 
-### Bulletin read
+### FX revoke
+This command can only be issued by authenticated clients.
+
+### FX pull
 | Attribute | Type | Description |
 | - | - | - |
-| `Page-Index` | `INT` | The index of the desired page in the SMIFT bulletin board. Used for larger networks |
+| `Page-Index` | `INT` | The index of the desired page in the FX Bulletin Board. Used for larger networks |
 
 The server can reply with one of the following responses: `222`, `301`, `302`, `303`.
+
+### FX trade
+This command can only be issued by authenticated clients.
 
 ## Response messages
 Response messages can be classified as:
