@@ -81,7 +81,7 @@ SMIFT/0.2 REQUEST <COMMAND>
 
 Request messages **ALWAYS** have a `Timestamp` field in the body. This timestamp is used to store the time and date on which the request was originally generated and is of type `TIMESTAMP`. This is useful to ensure that message hashes are always different.
 
-The full list of commands can be found in the [dedicated section][#Rquest-commands].
+The full list of commands can be found in the [dedicated section](#Rquest-commands).
 
 ### Response messages
 Response messages are either sent from the Routing Server to a requesting client, or from a handling client to the Routing Server. These messages use the following header:
@@ -91,7 +91,7 @@ SMIFT/0.2 RESPONSE <CODE> <PHRASE>
 
 Response messages **ALWAYS** have a `Timestamp` field in the body. This timestamp is used to store the time and date on which the response was originally generated and is of type `TIMESTAMP`. This is useful for deferred responses.
 
-Response codes and phrases can be found in the [dedicated section][#Response-messages].
+Response codes and phrases can be found in the [dedicated section](#Response-messages).
 
 ### Forward messages
 Forward messages are used by the SMIFT Routing Server to forward an incoming request to a handler node. Forward messages differ from request messages in commands and body contents, but use a similar header:
@@ -134,7 +134,8 @@ This command can only be issued by authenticated clients.
 | `Currency` | `SCC` | The currency used for the transfer |
 | `Destination-Server` | `SSID` | The payee's server |
 | `Destination-Account` | `TEXT` | The payee's account identifier |
-| `Note` | `TEXT` | A note to help identify this transfer |
+| `Source-Account` | `TEXT` | The payer's account identifier |
+| `Description` | `TEXT` | A note to help identify this transfer |
 
 The server can reply with one **or more** of the following responses: `110`, `111`, `112`, `210`, `301`, `302`, `303`.
 
@@ -173,6 +174,9 @@ The server can reply with one of the following responses: `221`, `301`, `302`, `
 ### FX revoke
 This command can only be issued by authenticated clients.
 
+### FX trade
+This command can only be issued by authenticated clients.
+
 ### FX pull
 | Attribute | Type | Description |
 | - | - | - |
@@ -180,8 +184,6 @@ This command can only be issued by authenticated clients.
 
 The server can reply with one of the following responses: `222`, `301`, `302`, `303`.
 
-### FX trade
-This command can only be issued by authenticated clients.
 
 ## Response messages
 Response messages can be classified as:
@@ -257,27 +259,32 @@ This respose is sent after a message has been delivered to its destination node.
 | - | - | - |
 | `Transaction-ID` | `STID` | The unique identifier used for the delivery of the message |
 
-#### 221 Notice published
-This respose is sent by the SMIFT Routing Server after correctly processing a `PUBLISH` request.
+#### 221 FX offer published
+This respose is sent by the SMIFT Routing Server after correctly processing an `FX PUBLISH` request.
 | Attribute | Type | Description |
 | - | - | - |
 | `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
 
-#### 222 Bulletin board retrieved
-This respose is sent by the SMIFT Routing Server as a reply to a `BULLETIN READ` request and contains a maximum of 20 noticies.
+#### 222 FX Bulletin Board retreived
+This respose is sent by the SMIFT Routing Server as a reply to an `FX PULL` request and contains a maximum of 10 records.
 | Attribute | Type | Description |
 | - | - | - |
 | `Request-Hash` | `SHA256` | The SHA256 hash of the initial request body |
 | `Page-Index` | `INT` | The number identifier of the retreived page |
 | `Retreived-Records` | `INT` | The number of retreived records |
+| `Num-Pages` | `INT` | The total number of pages present on the FX Bulletin Board |
 
 ##### Payload
-The payload contains a JSON array of notice objects. Each notice object is structured as follows
+The payload contains a JSON array of market objects. Each market object is structured as follows:
 | Attribute | SMIFT Type | JSON Type | Description |
 | - | - | - | - |
-| `server` | `SSID` | `string` | The ID of the server issuing the notice | 
-| `message` | `SHORT` | `string` | The message contained in the notice |
-| `lastExchangeRate` | `DECIMAL` | `double` | The last recorded wholesale exchange rate against the Designated Central Currency of the network |
+| `currency` | `SCC` | `string` | The SCC of the currency for which the quotes are being displayed | 
+| `officialBid` | `DECIMAL` | `float`, `null` | The bid price published by the currency's issuing server (if available) |
+| `officialAsk` | `DECIMAL` | `float`, `null` | The ask price published by the currency's issuing server (if available) |
+| `bestBid` | `DECIMAL` | `float`, `null` | The highest bid on the market (if available) |
+| `bestAsk` | `DECIMAL` | `float`, `null` | The lowest ask on the market (if available) |
+| `lastExecutionPrice` | `DECIMAL` | `float`, `null` | The exchange rate used for the last recorded transaction (if available) |
+| `lastExecutionDate` | `DATE` | `string`, `null` | The date and time of the last recorded transaction (if available) |
 
 ### Error
 `Error` responses use codes `300-399` and are used to communicate a failure. Once an `Error` response is sent, the transaction, if present, is aborted.
@@ -306,6 +313,8 @@ Forward messages can be used to issue the following commands:
 | Cancel transfer | `CANCEL TRANSFER` | Issues an order to cancel an unsettled transfer |
 | Credit | `CREDIT` | Issues an order to credit funds to a user account |
 | Message | `MESSAGE` | Delivers a message sent by another node |
+| FX reserve | `FX RESERVE` | Reserves funds to be used for settlemnt of FX transactions |
+| FX release | `FX RELEASE` | Releases funds recevied from (or reserved for) an FX transaction |
 
 ### Transfer
 This command is issued by the SMIFT Routing Server and sent to a handling node for settlement.
@@ -315,8 +324,10 @@ This command is issued by the SMIFT Routing Server and sent to a handling node f
 | `Amount` | `INT` | The amount to be transferred |
 | `Currency` | `SCC` | The currency used for the transfer |
 | `Destination-Server` | `SSID` | The payee's server |
-| `Sender-Server` | `SSID` | The payer's server |
 | `Destination-Account` | `TEXT` | The payee's account identifier |
+| `Source-Server` | `SSID` | The payer's server |
+| `Source-Account` | `TEXT` | The payer's account identifier |
+| `Settlement-System` | `TEXT` | The settlement system to be used for the transfer (can be: `Regular`, `SISM`, `FX`) |
 
 ### Cancel transfer
 This command is issued by the SMIFT Routing Server and sent to a handling node to complete the cancellation.
@@ -332,12 +343,24 @@ This command is issued by the SMIFT Routing Server and sent to the final handlin
 | `Amount` | `INT` | The amount to be transferred |
 | `Currency` | `SCC` | The currency used for the transfer |
 | `Destination-Account` | `TEXT` | The payee's account identifier |
-| `Note` | `TEXT` | A note to help identify this transfer |
+| `Source-Server` | `SSID` | The payer's server |
+| `Source-Account` | `TEXT` | The payer's account identifier |
+| `Description` | `TEXT` | A note to help identify this transfer |
 
 ### Message
 This command is issued by the SMIFT Routing Server and sent to the final destination node to complete the delivery of the message.
 | Attribute | Type | Description |
 | - | - | - |
 | `Transaction-ID` | `STID` | The ID associated by the SMIFT Routing Server with this transaction |
-| `Sender-Server` | `SSID` | The sender server's  |
+| `Sender-Server` | `SSID` | The sender server's identifier |
 | `Content` | `TEXT` | The text 
+
+## FX reserve
+This message is sent by the SMIFT Routing Server to a handling node to reserve funds for the settlement of an FX transaction.
+
+To be continued...
+
+## FX release
+This message is sent by the SMIFT Routing Server to a handling node to release funds received from (or reserved for) an FX transactin.
+
+To be continued...
