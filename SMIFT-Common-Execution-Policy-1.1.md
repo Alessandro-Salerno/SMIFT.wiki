@@ -26,6 +26,17 @@ The SMIFT Routing Server acts as a broker between nodes. Every time a node (e.g.
 ### Message sequence
 A transfer is always initiated by a client (called `Source`) by issuing a `TRANSFER` request and is intended to be received by another node (called `Destination`). The transfer is first sent to the SMIFT Routing Server that, after inspecting it, routes it to the correct Execution Party via a `TRANSFER` [forward](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#forward-messages) and replies with a `110` response. The Execution Party then checks if the origins's account balance is sufficient to cover the operation and, if so, debits the full amount to the origin, replying with a `111` response. 
 
+The value of the `Settlement-System` attribute in the `TRANSFER` forward is chosen by the SMIFT Routing Server based on the following rules:
+- If the `Destination-Account` attribute is not present or is not set **AND** the `Source-Account` attribute is not present or is not set, the attribute is set to `SISM`
+- If the transfer is originating from an [FX trade request](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#fx-trade) instead of a transfer request, the attribute is set to `FX`
+- In all other cases, the attribute i set to `Regular`
+
+| Original request | `Destination-Account` attribute | `Source-Account` attribute | `Settlement-System` attribute |
+| - | - | - | -|
+| Transfer | Absent or not set | Absent or not set | `SISM` |
+| Transfer | Set | Set | `Regular` |
+| FX trade | | | `FX` |
+
 The process then branches based on the content of the `Settlement-System` attribute in the `TRANSFER` forward received by the Execution Party.
 
 #### Regular
