@@ -46,13 +46,13 @@ A minimum grace period of **no less** than 24 hours is required before the Execu
 No grace period is required and the Execution Party is expected to credit the full amount to the destination server immediately. Upon settlement, the Execution Party replies with a `112` response.  Transfers using this settlement system are treated as inter-governmental transactions. As such, they're not credited to a private account on a third node, but rather to the destination server's account with the Execution Party. This procedure is part ofthe [SMIFT Insant Settlement Mechanism (SISM)](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Instant-Settlement-Mechanism-1.0).
 
 #### FX
-No grace period is required and the Execution Party is expected to credit the full amount to the destination server immediately. This settlement system implements a variant of SISM. Unlike other settlement systems, an Execution Party can authorise an FX transfer only if the [reserved balance](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#fx-reserve) of the source server is sufficient.
+No grace period is required and the Execution Party is expected to credit the full amount to the destination server immediately. This settlement system implements a variant of SISM. Unlike other settlement systems, an Execution Party can authorise an FX transfer only if the [reserved balance](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#fx-reserve) of the source server is sufficient. Funds are also received by the destination server on its reserved balance.
 
-| Settlement System | Grace period | Source of funds |
-| - | - | - |
-| Regular | No less than 24 hours | Regular foreign deposit |
-| SISM | None | Regular foreign deposit |
-| FX| None | Reserved foreign deposit |
+| Settlement System | Grace period | Source of funds | Destination of funds |
+| - | - | - | - |
+| Regular | No less than 24 hours | Regular foreign deposit | Regular foreign deposit |
+| SISM | None | Regular foreign deposit | Regular foreign deposit |
+| FX| None | Reserved foreign deposit | Reserved foreign deposit |
 
 
 Upon receiving a `112` response, the SMIFT Routing Server issues a `CREDIT` forward to the destination node that, in turn, **is expected** to credit the full amount to the final destination account (if specified) and reply with a `210` response.
