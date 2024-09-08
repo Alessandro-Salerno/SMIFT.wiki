@@ -24,11 +24,25 @@ The SMIFT Routing Server acts as a broker between nodes. Every time a node (e.g.
 
 ## Transfer issuance and settlement
 ### Message sequence
-A transfer is always initiated by a client (called `Origin`) by issuing a `TRANSFER` request and is intended to be received by another node (called `Destination`). The transfer is first sent to the SMIFT Routing Server that, after inspecting it, routes it to the correct Execution Party via a `TRANSFER` [forward](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#forward-messages) and replies with a `110` response. The Execution Party then checks if the origins's account balance is sufficient to cover the operation and, if so, debits the full amount to the origin, replying with a `111` response. 
+A transfer is always initiated by a client (called `Source`) by issuing a `TRANSFER` request and is intended to be received by another node (called `Destination`). The transfer is first sent to the SMIFT Routing Server that, after inspecting it, routes it to the correct Execution Party via a `TRANSFER` [forward](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#forward-messages) and replies with a `110` response. The Execution Party then checks if the origins's account balance is sufficient to cover the operation and, if so, debits the full amount to the origin, replying with a `111` response. 
 
-If the `Destination-Account` property is present and set in the original request body, a minimum grace period of **no less** than 24 hours is required before the Execution Party credits the full amount to the destination server and replies with a `112` response.
+The process then branches based on the content of the `Settlement-System` attribute in the `TRANSFER` forward received by the Execution Party.
 
-If the `Destination-Account` property is **NOT** present or is **NOT** set in the original request's body, no grace period is required and the Execution Party is expected to credit the full amount to the destination server immediately. Upon settlement, the Execution Party replies with a `112` response.  Transfers issued without the `Destination-Account` property are treated as inter-governmental transactions. As such, they're not credited to a private account on a third node, but rather to the destination server's account with the Execution Party. This procedure is part ofthe [SMIFT Insant Settlement Mechanism (SISM)](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Instant-Settlement-Mechanism-1.0).
+#### Regular
+A minimum grace period of **no less** than 24 hours is required before the Execution Party credits the full amount to the destination server and replies with a `112` response.
+
+#### SISM
+No grace period is required and the Execution Party is expected to credit the full amount to the destination server immediately. Upon settlement, the Execution Party replies with a `112` response.  Transfers using this settlement system are treated as inter-governmental transactions. As such, they're not credited to a private account on a third node, but rather to the destination server's account with the Execution Party. This procedure is part ofthe [SMIFT Insant Settlement Mechanism (SISM)](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Instant-Settlement-Mechanism-1.0).
+
+#### FX
+No grace period is required and the Execution Party is expected to credit the full amount to the destination server immediately. This settlement system implements a variant of SISM. Unlike other settlement systems, an Execution Party can authorise an FX transfer only if the [reserved balance](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Protocol-0.2#fx-reserve) of the source server is sufficient.
+
+| Settlement System | Grace period | Source of funds |
+| - | - | - |
+| Regular | No less than 24 hours | Regular foreign deposit |
+| SISM | None | Regular foreign deposit |
+| FX| None | Reserved foreign deposit |
+
 
 Upon receiving a `112` response, the SMIFT Routing Server issues a `CREDIT` forward to the destination node that, in turn, **is expected** to credit the full amount to the final destination account (if specified) and reply with a `210` response.
 
@@ -37,7 +51,7 @@ Upon receiving a `112` response, the SMIFT Routing Server issues a `CREDIT` forw
 2. SMIFT Routing Server routes the message to the correct Execution Party with a `TRANSFER` forward
 3. SMIFT Routing Server replies to the client with a `110` response
 4. Execution Party debits the full amount and replies with a `111` response (or a [300 series error]())
-5. If the `Destinati-Account` property is present and set in the original request, a 24 bour grace period is required
+5. 24-hour grace period (if required by the settlement system)
 6. Execution Party credits the full amount to the destination server's account and replies with a `112` reponse
 7. SMIFT Routing Server sends a `CREDIT` forward to the destination node
 8. Destinaton  node replies with a `210` response
