@@ -61,10 +61,10 @@ Body attributes can have one of several data types:
 | `DECIMAL` | Decimal value |
 | `TEXT` | Text string that contains a maximum of 200 characters. All non-alphanumeric characters are escaped using `\` |
 | `SHORT` | Text string that contains a maximum of 24 characters. All non-alphanumeric characters are escaped using `\` |
-| `SSID` | SMIFT Server Identifier |
-| `SCC` | SMIFT Currency Code |
-| `STID` | SMIFT Transaction Identifier |
-| `SAID` | SMIFT Account Identifier |
+| `SSID` | [SMIFT Server Identifier](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Codes-&-Symbols-Specification-1.0#smift-server-identifier-ssid) |
+| `SCC` | [SMIFT Currency Code](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Codes-&-Symbols-Specification-1.0#smift-currency-code-scc) |
+| `STID` | [SMIFT Transaction Identifier](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Codes-&-Symbols-Specification-1.0#smift-transaction-identifier-stid |
+| `SAID` | [SMIFT Account Identifier](https://github.com/Alessandro-Salerno/SMIFT/wiki/SMIFT-Codes-&-Symbols-Specification-1.0#smift-account-identifier-said) |
 | `SHA256` | UTF-8 representation of SHA256 hash |
 | `TIMESTAMP` | Date and time using the syntax `YEAR-MONTH-DAY HOURS:MINUTES:SECONDS` |
 
