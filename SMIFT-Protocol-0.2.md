@@ -284,6 +284,12 @@ The payload contains a JSON array of market objects. Each market object is struc
 | `officialAsk` | `DECIMAL` | `float`, `null` | The ask price published by the currency's issuing server (if available) |
 | `bestBid` | `DECIMAL` | `float`, `null` | The highest bid on the market (if available) |
 | `bestAsk` | `DECIMAL` | `float`, `null` | The lowest ask on the market (if available) |
+| `bestBidDepth` | `DECIMAL` | `float`, `null` | The amount of currency sellable at the highest bid price (if available) |
+| `bestAskDepth` | `DECIMAL` | `float`, `null` | The amount of currency purchasable at the lowest ask price (if available) |
+| `officialBidDepth` | `DECIMAL` | `float`, `null` | The amount of currency sellable at the official bid price (if available) |
+| `officialAskDepth` | `DECIMAL` | `float`, `null` | The amount of currency purchasable at the official ask price (if available) |
+| `totalBidDepth` | `DECIMAL` | `float`, `null` | The total amount of currency sellable (if available) |
+| `totalAskDepth` | `DECIMAL` | `float`, `null` | The total amount of currency purchasable (if available) |
 | `lastExecutionPrice` | `DECIMAL` | `float`, `null` | The exchange rate used for the last recorded transaction (if available) |
 | `lastExecutionDate` | `DATE` | `string`, `null` | The date and time of the last recorded transaction (if available) |
 
