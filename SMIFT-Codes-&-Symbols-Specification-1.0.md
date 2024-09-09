@@ -90,7 +90,26 @@ The first two characters identify the issuing Minecraft Server and are assigned 
 
 Aliases should be preferred over SCCs whenever possible as they're easier to distinguish and remember.
 
-## SMIFT Transaction ID (STID)
+## SMIFT Transaction Identifier (STID)
+The SMIFT Transaction Identifier is a string of twentyeight decimal digits used to uniquely identify a SMIFT Transaction.
+
+Each STID is comprised of four subcodes:
+- Characters [0-3]: Year
+- Characters [4-5]: Month
+- Characters [6-7]: Day
+- Characters [8-27]: Transaction number
+
+### Transaction number
+The transaction number is a sequential number used to identify a transaction relative to a day. This number is reset by the SMIFT Routing Server everyday at midnight.
+
+### Examples
+| Date | Time | SMIFT Transaction Identifier |
+| - | - | - |
+| 2024-09-09 | 17:30:00 | `2024090900000000000000000000` |
+| 2024-09-09 | 17:30:01 | `2024090900000000000000000001` |
+| 2024-09-09 | 17:30:02 | `2024090900000000000000000002` |
+| 2024-09-10 | 15:20:00 | `2024091000000000000000000000` |
+| 2024-09-10 | 15:20:01 | `2024091000000000000000000001` |
 
 ## SMIFT Account Identifier (SAID)
 The SMIFT Account Identifier is a unique fourteen-character-long alphanumeric code assigned by servers to each account held by its own players, institutions, and organisations.
