@@ -91,3 +91,37 @@ The first two characters identify the issuing Minecraft Server and are assigned 
 Aliases should be preferred over SCCs whenever possible as they're easier to distinguish and remember.
 
 ## SMIFT Transaction ID (STID)
+
+## SMIFT Account Identifier (SAID)
+The SMIFT Account Identifier is a unique fourteen-character-long alphanumeric code assigned by servers to each account held by its own players, institutions, and organisations.
+
+**NOTE:** Deposits held by other servers are identified by their SSID except in the case of deposits held at private depository institutions.
+
+The SMIFT Account Identifier is used to identify source and destination accounts for transfers and other financial activities between entities over a SMIFT Network.
+
+Each SAID is comprised of two subcodes:
+- Characters [0-2]: Depository Institution Identifier
+- Characters [3-13]: Account number
+
+### Depository Institution Identifier
+The Depository Institution identifier is a three-character-long alphabetic code used to uniquely identify a depository institution (such as a bank) on a given server. These codes are not global and are used coupled with SSIDs inside SMIFT Requests to correctly route the request.
+
+Depository Institution Identifiers should resemble the name of the institution. For example, a hypotetical depository institution called BlockBank may be assigned `BBK`, `BLK` or `BLB` as Depository Institution Identifier.
+
+### Account number
+Account numbers are strings of eleven decimal digits used to uniquely identify an account held with a depository institution.
+
+Examples of account numbers include: `77020113004`, `0000000001`, and `12345678901`.
+
+**NOTE:** The account number `00000000000` is reserved for the depository institution itself.
+
+### Examples
+| Account holder | Depository Institution | SMIFT Account Identifier |
+| - | - | - |
+| Regular player | BlockBank | `BBK00000000123` |
+| Regular player | EssentialsX Economy | `ESX00000000456` |
+| Institution or organisation | Royal Creeper Bank | `RCB00000000789` |
+| Other server | Central Bank / SMIFT Execution Party | |
+| Other server | Import & Export Bank of Minecraftia | `IEB00000007777` |
+| BlockBank | BlockBank | `BBK00000000000` |
+| BlockBank | Royal Creeper Bank | `RCB00000008812` |
