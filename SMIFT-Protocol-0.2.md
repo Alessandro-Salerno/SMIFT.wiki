@@ -63,7 +63,8 @@ Body attributes can have one of several data types:
 | `SHORT` | Text string that contains a maximum of 24 characters. All non-alphanumeric characters are escaped using `\` |
 | `SSID` | SMIFT Server Identifier |
 | `SCC` | SMIFT Currency Code |
-| `STID` | SMIFT Transaction ID |
+| `STID` | SMIFT Transaction Identifier |
+| `SAID` | SMIFT Account Identifier |
 | `SHA256` | UTF-8 representation of SHA256 hash |
 | `TIMESTAMP` | Date and time using the syntax `YEAR-MONTH-DAY HOURS:MINUTES:SECONDS` |
 
@@ -133,8 +134,8 @@ This command can only be issued by authenticated clients.
 | `Amount` | `INT` | The amount to be transferred |
 | `Currency` | `SCC` | The currency used for the transfer |
 | `Destination-Server` | `SSID` | The payee's server |
-| `Destination-Account` | `TEXT` | The payee's account identifier |
-| `Source-Account` | `TEXT` | The payer's account identifier |
+| `Destination-Account` | `SAID` | The payee's account identifier |
+| `Source-Account` | `SAID` | The payer's account identifier |
 | `Description` | `TEXT` | A note to help identify this transfer |
 
 The server can reply with one **or more** of the following responses: `110`, `111`, `112`, `210`, `301`, `302`, `303`.
@@ -342,9 +343,9 @@ This command is issued by the SMIFT Routing Server and sent to the final handlin
 | `Transaction-ID` | `STID` | The ID associated by the SMIFT Routing Server with this transaction |
 | `Amount` | `INT` | The amount to be transferred |
 | `Currency` | `SCC` | The currency used for the transfer |
-| `Destination-Account` | `TEXT` | The payee's account identifier |
+| `Destination-Account` | `SAID` | The payee's account identifier |
 | `Source-Server` | `SSID` | The payer's server |
-| `Source-Account` | `TEXT` | The payer's account identifier |
+| `Source-Account` | `SAID` | The payer's account identifier |
 | `Description` | `TEXT` | A note to help identify this transfer |
 
 ### Message
